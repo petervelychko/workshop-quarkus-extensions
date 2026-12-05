@@ -1,0 +1,29 @@
+package dev.demo.quarkus.messagekit.deployment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import jakarta.inject.Inject;
+
+import dev.demo.messagekit.MessageFormatter;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import io.quarkus.test.QuarkusExtensionTest;
+
+public class MessageKitExtensionTest {
+
+    @RegisterExtension
+    static final QuarkusExtensionTest app = new QuarkusExtensionTest()
+            .withEmptyApplication();
+
+    @Inject
+    MessageFormatter formatter;
+
+    @Test
+    @DisplayName("Registers an injectable formatter with default configuration")
+    void formatterIsRegisteredWithDefaultConfiguration() {
+        // TODO: Replace the placeholder with the expected English greeting.
+        assertEquals("TODO", formatter.format("Quarkus"));
+    }
+}
